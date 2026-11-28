@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample Coaching Centre (Vyom test) — Bhopal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a coaching institute's website, confident and futuristic, for students and parents
+   IDEA   a holographic command deck: every section is a projected panel floating above a light grid
+   PICTURE a hologram projector beaming a wireframe globe, the centre's own courses orbiting it
+   COLOUR deep space #030712 ground, hologram cyan #3ff3ff, ice white ink, sunrise orange #ff9a3c and coral #ff5b7f for warmth and actions
+   TYPE   Orbitron for names and headings, Rajdhani for reading
+   LAYOUT laptop: copy left, projector right; phone: title, projector, actions, stats */
+:root{color-scheme:dark;--sun:#ff9a3c;--bg:#030712;--deep:#06132a;--holo:#3ff3ff;--holo2:#8fdcff;--ink:#e9f8ff;--mute:#a9c3d6;--line:rgba(63,243,255,.32);--act:#ff5b7f;--gold:#ffd54a}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Rajdhani,"Exo 2",system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+a{color:var(--holo)}
+h1,h2,h3,.brand,.stat b{font-family:Orbitron,"Exo 2",sans-serif;letter-spacing:.01em}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.05;margin:.2em 0 .3em;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:18px;margin:0 0 .4em;line-height:1.25}
+p{margin:0 0 1em;color:var(--mute);max-width:68ch}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.demo{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px);background:#0a1a33;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.demo b{color:var(--ink)}
+.toggle{font:600 14px "Exo 2",system-ui,sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.toggle[aria-pressed=true]{background:var(--ink)}
+nav.top{position:sticky;top:0;z-index:4;background:rgba(3,7,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-size:18px;font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:34px;height:34px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:15px}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(63,243,255,.1)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:600 15px "Exo 2",system-ui,sans-serif}
+@media(max-width:980px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:#050d1f;border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(5vw,16px)}.links.open{display:flex}.menu{display:block}.links a{padding:12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font:700 16px "Exo 2",system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:rgba(63,243,255,.08)}
+.btn.go{background:linear-gradient(100deg,var(--act),var(--sun));border-color:transparent;color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.holo{position:relative;border:1px solid var(--line);border-radius:16px;padding:22px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),linear-gradient(160deg,rgba(63,243,255,.13),rgba(63,243,255,.02) 60%);box-shadow:inset 0 0 30px rgba(63,243,255,.07),0 0 0 1px rgba(63,243,255,.05)}
+.holo::before,.holo::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--holo);opacity:.8}
+.holo::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.holo::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.float{animation:drift 7s ease-in-out infinite}
+.float:nth-child(2n){animation-duration:8.5s;animation-delay:-2s}
+.float:nth-child(3n){animation-duration:9.5s;animation-delay:-4s}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.grid2{display:grid;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--holo);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(86svh,820px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink);opacity:.9}
+.where{color:var(--sun);font-weight:700;margin-bottom:18px;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:26px}
+.stat{padding:14px 16px}
+.stat b{display:block;font-size:26px;color:var(--holo);white-space:nowrap}
+.stat:nth-child(even) b{color:var(--sun)}
+.stat:nth-child(even){border-color:rgba(255,154,60,.4)}
+.stat span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:440px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.orb-chip:nth-of-type(even){border-color:rgba(255,154,60,.55);color:#ffd2a8}
+.orb-chip{position:absolute;padding:8px 14px;font:700 14px "Exo 2",system-ui,sans-serif;white-space:nowrap;border-radius:12px}
+.typed::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:.08em;background:var(--holo);vertical-align:-.08em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+@media(max-width:820px){.pipe{grid-template-columns:minmax(0,1fr)}}
+.pipe .holo{padding:18px}
+.pipe .n{font:800 30px Orbitron,"Exo 2",sans-serif;color:var(--sun)}
+.course h3{font-size:20px}
+.course:nth-child(3n+2) h3{color:#ffc58c}
+.course ul,.check{list-style:none;padding:0;margin:10px 0 16px}
+.course li,.check li{padding:5px 0 5px 26px;position:relative;color:var(--ink)}
+.course li::before,.check li::before{content:"";position:absolute;left:4px;top:13px;width:10px;height:10px;border:2px solid var(--holo);transform:rotate(45deg)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.meta b{color:var(--ink);font-weight:600}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px}
+.day .t{font:800 18px Orbitron,"Exo 2",sans-serif;color:var(--sun);white-space:nowrap;padding:14px 0;border-top:1px solid var(--line)}
+.day .d{padding:14px 0;border-top:1px solid var(--line)}
+.day .d b{display:block}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--holo);font-weight:700}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--holo);font:800 20px Orbitron,"Exo 2",sans-serif}
+details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0}
+.cta{text-align:left}
+.cta .holo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:32px}
+@media(max-width:700px){.cta .holo{grid-template-columns:minmax(0,1fr)}}
+form .f{display:grid;gap:6px;margin-bottom:14px}
+label{font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Exo 2",system-ui,sans-serif;color:var(--ink);background:rgba(3,7,18,.6);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--holo);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+.done{display:none;margin-top:12px;color:var(--holo);font-weight:600}
+footer{border-top:1px solid var(--line);background:rgba(3,7,18,.85)}
+footer .cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-top:18px}
+.p{transition:outline-color .2s}
+body.showp .p{outline:2px dashed var(--gold);outline-offset:3px;border-radius:6px}
+body.showp .p.holo,body.showp .holo.p{outline-offset:-3px}
+.pnote{display:none;color:var(--gold);font-weight:600;font-size:14px}
+body.showp .pnote{display:block}
+/* chatbot */
+.bot-btn{position:fixed;right:18px;bottom:18px;z-index:6;width:68px;height:68px;border-radius:50%;border:1px solid var(--holo);background:radial-gradient(circle at 35% 30%,#bff9ff,#3ff3ff 30%,#0b4f6c 70%);box-shadow:0 0 24px rgba(63,243,255,.55);cursor:pointer;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.bot-btn span{position:absolute;right:76px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#0a1a33;border:1px solid var(--line);color:var(--ink);font:600 14px "Exo 2",system-ui,sans-serif;padding:6px 12px;border-radius:10px}
+@media(max-width:600px){.bot-btn span{display:none}}
+.bot{position:fixed;right:18px;bottom:96px;z-index:6;width:min(390px,calc(100vw - 36px));height:min(560px,calc(100svh - 130px));display:none;flex-direction:column;padding:0;overflow:hidden;background:#040e20}
+.bot.open{display:flex}
+.bot header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.bot header b{font-family:Orbitron,"Exo 2",sans-serif;font-size:15px}
+.bot header button{margin-left:auto;background:none;border:0;color:var(--ink);font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.5}
+.m.b{background:rgba(63,243,255,.1);border:1px solid var(--line);align-self:flex-start;color:var(--ink)}
+.m.u{background:linear-gradient(100deg,var(--act),var(--sun));color:#fff;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chips button{font:600 13px "Exo 2",system-ui,sans-serif;color:var(--holo);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 11px;min-height:36px;cursor:pointer}
+.bot form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.bot form input{min-height:44px}
+.bot form button{min-width:64px}
+@media(prefers-reduced-motion:reduce){.float,.bot-btn,.typed::after{animation:none}}
+.claim{position:fixed;left:12px;right:98px;bottom:18px;z-index:7;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;
+ background:linear-gradient(100deg,rgba(255,91,127,.16),rgba(255,154,60,.2));border:1px solid rgba(255,154,60,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ box-shadow:0 0 28px rgba(255,154,60,.35),inset 0 0 18px rgba(255,154,60,.12);max-width:640px;animation:claimIn .7s ease both .8s}
+.claim .ct{flex:1;min-width:0;line-height:1.15}.claim .ct b{display:block;font:700 15px Orbitron,"Exo 2",sans-serif;color:#fff;letter-spacing:.02em}
+.claim .ct span{font-size:14px;color:#ffd7b0}.claim .ct s{opacity:.6;margin-right:4px}
+.claim a{flex:none;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:13px;background:#25d366;color:#04210f;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 0 18px rgba(37,211,102,.55)}
+.claim a svg{width:20px;height:20px}
+body.has-claim .wrap{padding-bottom:96px}
+@keyframes claimIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+body:has(.bot.open) .claim{display:none}
+@media(max-width:420px){.claim{padding:8px 8px 8px 14px;gap:8px}.claim .ct b{font-size:12.5px;white-space:nowrap}.claim .ct span{font-size:14px;font-weight:700;color:#ffb36b}.claim a{padding:11px 12px;font-size:14px}.claim a .lg{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="demo">
+    <span>Demo website prepared for <b class="p" data-k="name"></b> by Vyom · Made by Vihaan Gupta · not the official site</span>
+    <button class="toggle" id="tg" aria-pressed="false">Show the personalised 25%</button>
+  </div>
+  <nav class="top" aria-label="Main">
+    <div class="in">
+      <a class="brand" href="#home"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#3ff3ff" stroke-width="2"/><ellipse cx="20" cy="20" rx="7" ry="17" fill="none" stroke="#3ff3ff" stroke-opacity=".6"/><path d="M3 20h34" stroke="#3ff3ff" stroke-opacity=".6"/><circle cx="20" cy="20" r="3.5" fill="#3ff3ff"/></svg><span class="p" data-k="short"></span></a>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+      <div class="links" id="links">
+        <a href="#home">Home</a><a href="#courses">Courses</a><a href="#why">Why us</a><a href="#admissions">Admissions</a><a href="#batches">Batches</a><a href="#tests">Test series</a><a href="#faculty">Faculty</a><a href="#parents">Parents</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main"></main>
+  <footer class="band">
+    <div class="in">
+      <div class="cols">
+        <div>
+          <a class="brand" href="#home" style="margin-bottom:10px"><span class="p" data-k="name"></span></a>
+          <p class="p" data-k="tagline"></p>
+          <p class="note p" data-k="address"></p>
+        </div>
+        <div><b>Explore</b><a href="#courses">Courses</a><a href="#batches">Batch timings</a><a href="#tests">Test series</a><a href="#admissions">Admissions</a></div>
+        <div><b>Families</b><a href="#parents">For parents</a><a href="#faq">Questions</a><a href="#contact">Visit us</a><a href="#why">Why choose us</a></div>
+        <div><b>Talk to us</b><p class="note" style="margin:6px 0"><span class="p" data-k="phone"></span><br><span class="p" data-k="hours"></span></p><a href="#contact">Book a free demo class</a></div>
+      </div>
+      <div class="badge">Demo website · Made by Vihaan Gupta</div>
+      <p class="note" style="margin-top:12px">Sample centre: the name, courses, timings and contact details on this page are examples that Vyom replaces with each coaching centre's own details.</p>
+    </div>
+  </footer>
+</div>
+<button class="bot-btn" id="botbtn" aria-label="Open the AI assistant"><span>Ask our AI assistant</span></button>
+<div class="bot holo" id="bot" role="dialog" aria-label="AI assistant">
+  <header><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b4f6c" stroke="#3ff3ff"/><circle cx="15" cy="15" r="5" fill="#3ff3ff"/></svg><b><span data-k="short"></span> AI</b><button id="botx" aria-label="Close">×</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="botf"><input id="boti" placeholder="Ask about fees, batches, courses…" autocomplete="off"><button class="btn go" type="submit">Send</button></form>
+</div>
+<script>
+{
+/* ======== VYOM_DATA: the only part that changes per coaching centre (about 25% of the site) ======== */
+/*VYOM_DATA_START*/const C = {"preview": false, "name": "Sample Coaching Centre (Vyom test)", "short": "Sample", "tagline": "Unlock Your Potential with Sample Coaching Centre", "city": "Bhopal", "area": "MP Nagar", "address": "", "phone": "", "hours": "", "since": null, "rating": null, "reviews": null, "batchSize": null, "courses": [{"id": "jee", "name": "JEE Main + Advanced", "exam": "jee", "for": "Class 11, 12 and droppers", "duration": "1 or 2 years", "mode": "Classroom", "highlights": ["Physics, Chemistry and Maths for JEE", "JEE-pattern practice and tests", "Doubt clearing support"]}, {"id": "neet", "name": "NEET-UG", "exam": "neet", "for": "Class 11, 12 and droppers", "duration": "1 or 2 years", "mode": "Classroom", "highlights": ["NCERT-focused Biology, Physics and Chemistry", "NEET-pattern practice and tests", "Doubt clearing support"]}, {"id": "foundation", "name": "Foundation (Class 8–10)", "exam": "foundation", "for": "Class 8, 9 and 10", "duration": "1 year", "mode": "Evening batches", "highlights": ["Strong Maths and Science base", "Olympiad-style reasoning", "School exam support"]}], "features": [], "batches": [], "fees": "Fees depend on the course and batch. Please contact the centre for the current fee structure.", "claim": {"wa": "918602994700", "price": "₹1,299"}};/*VYOM_DATA_END*/
+/* ===================================================================================== */
+C.courses = C.courses || []; C.features = C.features || []; C.batches = C.batches || [];
+C.fees = C.fees || "Fees depend on the course and batch. Please contact the centre for the current fee structure.";
+C.short = C.short || C.name;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = (txt, tag = "span") => `<${tag} class="p">${esc(txt)}</${tag}>`;
+const yrs = new Date().getFullYear() - C.since;
+const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.name + " " + (C.address || C.area || "") + " " + (C.city || ""));
+
+/* ---- generic template library: syllabus and plans by exam type (the reusable 75%) ---- */
+const SYL = {
+  jee: [["Physics","Mechanics, Thermodynamics, Electrostatics, Magnetism, Optics, Modern Physics"],["Chemistry","Physical, Organic and Inorganic Chemistry with NCERT and beyond"],["Mathematics","Algebra, Calculus, Coordinate Geometry, Vectors & 3D, Probability"]],
+  neet: [["Biology","Botany and Zoology, NCERT line by line, diagrams and assertion-reason practice"],["Chemistry","Physical, Organic and Inorganic Chemistry, NEET-level numericals"],["Physics","Mechanics, Electricity, Optics, Modern Physics with concept-first teaching"]],
+  foundation: [["Mathematics","Number systems, Algebra, Geometry, Mensuration, Statistics"],["Science","Physics, Chemistry and Biology fundamentals with experiments"],["Mental ability","Logical reasoning and puzzles for Olympiad and NTSE-style papers"]],
+  tuition: [["Mathematics","Complete school syllabus with step-by-step solutions"],["Science","Concepts, diagrams and numericals for school and board exams"],["English & SST","Writing skills, grammar and answer-writing practice"]],
+  mppsc: [["General Studies","History, Geography, Polity, Economy and Science for MP and India"],["MP special","Madhya Pradesh history, culture, geography and current affairs"],["Answer writing","Mains-style answers with regular evaluation"]],
+  upsc: [["General Studies","GS papers I to IV with current affairs integration"],["CSAT","Comprehension, reasoning and basic numeracy"],["Answer writing","Daily answer writing with feedback"]],
+  ssc: [["Quantitative aptitude","Arithmetic, algebra, geometry and data interpretation"],["Reasoning","Verbal and non-verbal reasoning, puzzles"],["English & GK","Grammar, vocabulary, comprehension and general awareness"]],
+  banking: [["Quantitative aptitude","Speed maths, data interpretation and arithmetic"],["Reasoning","Puzzles, seating arrangement and logic"],["English & awareness","Reading, grammar and banking awareness"]],
+  ca: [["Accounting","Principles and practice of accounting"],["Law & economics","Business laws and business economics"],["Maths & statistics","Business mathematics, logical reasoning and statistics"]],
+  clat: [["Legal reasoning","Principles, facts and legal awareness"],["English & logic","Reading comprehension and critical reasoning"],["GK & maths","Current affairs and quantitative techniques"]],
+  defence: [["Mathematics","NDA-level algebra, trigonometry, calculus and statistics"],["General ability","English, GK, physics, chemistry, history and geography"],["SSB guidance","Interview, psychology and group tasks orientation"]],
+  english: [["Speaking","Daily conversation practice and pronunciation"],["Grammar","Sentence building without fear of mistakes"],["Confidence","Group discussion, presentations and interviews"]],
+  computer: [["Basics","Computer fundamentals, MS Office and the internet"],["Programming","Programming foundations with hands-on practice"],["Projects","Practical projects and certificate preparation"]],
+  gate: [["Core subjects","Branch-specific GATE syllabus"],["Engineering maths","Linear algebra, calculus, probability"],["Aptitude","General aptitude and full mock tests"]]
+};
+const PLAN = [["Learn","Concept classes with notes, built from the basics up."],["Practice","Daily practice problems matched to each lecture."],["Test","Weekly tests in the real exam pattern and timing."],["Analyse","Topic-wise reports showing exactly where marks were lost."],["Improve","Doubt sessions and re-tests on weak chapters."]];
+const PILLARS = [["Small batches","Every student is known by name, and no one hides at the back."],["Exam-pattern testing","Tests are timed and marked exactly like the real exam, so the exam hall feels familiar."],["Progress you can see","Students and parents get topic-wise reports after every test."],["Doubts never wait","Fixed doubt hours every day, so confusion never piles up."],["Revision built in","Recorded lectures and revision modules before every major test."],["Discipline with care","Attendance tracking and regular mentoring, not just lectures."]];
+const DAY = [["7:00","Self-study in the library","Silent revision before classes begin."],["8:00","Concept class","Two subjects a day, taught by specialists."],["11:00","Practice sheet","Problems on the same day's topics, checked the next morning."],["4:00","Doubt desk","One-to-one help with a subject teacher."],["Sunday","Full-length test","Exam-pattern paper, followed by a detailed analysis."]];
+const ADM = [["Enquire","Call, visit the centre or ask our AI assistant."],["Free demo class","Attend a real class before you decide."],["Counselling","Choose the right course and batch with a counsellor."],["Admission","Complete the form and documents at the front desk."],["Start classes","Get your timetable, study material and test schedule."]];
+const FAQ = [["Can my child attend a demo class first?","Yes. Every new student can attend a free demo class before taking admission."],["What if a class is missed?","Recorded lectures and notes help students catch up, and teachers clear doubts at the doubt desk."],["How are parents kept informed?","Parents receive test reports and attendance updates, and can meet teachers at regular parent-teacher meetings."],["Is there a scholarship test?","Many students qualify for fee concessions through the admission test. Ask the front desk for the next date."],["Do you help with school exams too?","Yes. Board and school exam preparation is included alongside competitive exam coaching."]];
+
+const courseCard = c => `<article class="holo float course">
+  <h3 class="p">${esc(c.name)}</h3>
+  <div class="meta"><span>For <b class="p">${esc(c.for)}</b></span><span>Duration <b class="p">${esc(c.duration)}</b></span></div>
+  <ul>${c.highlights.map(h => `<li class="p">${esc(h)}</li>`).join("")}</ul>
+  <a class="btn" href="#course-${esc(c.id)}">View course</a></article>`;
+
+const cta = (title = "Start with a free demo class", text = `See how ${esc(C.name)} teaches before you decide. Seats in every batch are limited.`) => `
+<section class="band cta"><div class="in"><div class="holo">
+  <div><h2>${title}</h2><p>${text}</p></div>
+  <div class="row"><a class="btn go" href="#contact">Book a demo class</a><button class="btn" data-ask>Ask the AI</button></div>
+</div></div></section>`;
+
+const head = (title, sub) => `<section class="band" style="padding-bottom:12px"><div class="in"><h1>${title}</h1><p class="lead">${sub}</p></div></section>`;
+
+const PAGES = {
+home: () => `
+<section class="band"><div class="in hero">
+  <div>
+    <div class="where p">${esc([C.area, C.city].filter(Boolean).join(", "))}${C.since ? " · since " + esc(C.since) : ""}</div>
+    <h1>Welcome to <span class="typed p" id="typed" data-text="${esc(C.name)}"></span></h1>
+    <p class="lead p">${esc(C.tagline)}</p>
+    <div class="row" style="margin-top:22px"><a class="btn go" href="#contact">Book a free demo class</a><a class="btn" href="#courses">Explore courses</a></div>
+    <div class="stats">${[
+      C.since && [`${yrs}+ yrs`, `teaching in ${esc(C.city)}`],
+      C.rating && [`${esc(C.rating)}★`, C.reviews ? `${esc(C.reviews)} Google reviews` : "Google rating"],
+      C.courses.length && [String(C.courses.length), C.courses.length > 1 ? "programmes" : "programme"],
+      C.batchSize && [`≤${esc(C.batchSize)}`, "students per batch"],
+      ["24×7", "AI assistant for parents"]
+    ].filter(Boolean).slice(0, 4).map(x => `<div class="holo stat float"><b class="p">${x[0]}</b><span>${x[1]}</span></div>`).join("")}
+    </div>
+  </div>
+  <div class="fig" id="proj">${projector()}</div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>How every student moves forward</h2>
+  <p>One loop, repeated every week until exam day. It is simple, and it works because it never stops.</p>
+  <div class="pipe">${PLAN.map((s,i) => `<div class="holo float"><div class="n">${i+1}</div><h3>${s[0]}</h3><p style="margin:0">${s[1]}</p></div>`).join("")}</div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Programmes at <span class="p">${esc(C.short)}</span></h2>
+  <p>Choose the course that fits your class and goal. Every programme includes study material, weekly tests and doubt support.</p>
+  <div class="grid">${C.courses.map(courseCard).join("")}</div>
+</div></section>
+
+<section class="band"><div class="in grid2">
+  <div>
+    <h2>A day in the life of a student</h2>
+    <p>Structure is what turns effort into marks. Here is what a typical day looks like for a full-time student.</p>
+    <div class="day">${DAY.map(d => `<div class="t">${d[0]}</div><div class="d"><b>${d[1]}</b><span class="note">${d[2]}</span></div>`).join("")}</div>
+  </div>
+  <div class="holo float">
+    <h3>What makes <span class="p">${esc(C.short)}</span> different</h3>
+    <ul class="check">${(C.features.length ? C.features.map(f => `<li><b class="p">${esc(f.t)}</b><br><span class="note p">${esc(f.d)}</span></li>`) : PILLARS.slice(0, 4).map(f => `<li><b>${f[0]}</b><br><span class="note">${f[1]}</span></li>`)).join("")}</ul>
+    <a class="btn" href="#why">Why students choose us</a>
+  </div>
+</div></section>
+
+<section class="band"><div class="in grid2">
+  <div class="holo">
+    <h3>For parents</h3>
+    <p>You will always know how your child is doing: test reports after every test, attendance updates, and regular parent-teacher meetings.</p>
+    <a class="btn" href="#parents">What parents get</a>
+  </div>
+  <div class="holo">
+    <h3>Visit the centre</h3>
+    <p class="p">${esc(C.address || [C.area, C.city].filter(Boolean).join(", "))}</p>
+    <p class="note">${[C.hours, C.phone].filter(Boolean).map(v => P(v)).join(" · ")}</p>
+    <a class="btn" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+</div></section>
+${cta()}`,
+
+courses: () => `${head("Courses and programmes", `Every programme at <span class="p">${esc(C.name)}</span> combines classroom teaching, practice, testing and doubt support.`)}
+<section class="band"><div class="in"><div class="grid">${C.courses.map(courseCard).join("")}</div></div></section>
+<section class="band"><div class="in grid2">
+  <div><h2>What every course includes</h2><p>Whichever programme you choose, the support system around it is the same.</p></div>
+  <ul class="check holo">${["Printed study material and practice sheets","Weekly tests in the real exam pattern","Topic-wise performance reports","Daily doubt-clearing hours","Recorded lectures for revision","Regular parent-teacher meetings"].map(x => `<li>${x}</li>`).join("")}</ul>
+</div></section>${cta()}`,
+
+why: () => `${head(`Why students choose <span class="p">${esc(C.short)}</span>`, "Good teaching is the start. Consistent practice, honest testing and personal attention are what change results.")}
+<section class="band"><div class="in"><div class="grid">${PILLARS.map(p => `<div class="holo float"><h3>${p[0]}</h3><p style="margin:0">${p[1]}</p></div>`).join("")}</div></div></section>
+${C.features.length ? `<section class="band"><div class="in"><h2>Facilities at our <span class="p">${esc(C.area || C.city)}</span> centre</h2>
+<div class="grid">${C.features.map(f => `<div class="holo"><h3 class="p">${esc(f.t)}</h3><p class="p" style="margin:0">${esc(f.d)}</p></div>`).join("")}</div></div></section>` : ""}${cta()}`,
+
+admissions: () => `${head("Admissions", "Joining takes five simple steps, and you can attend a class before you decide anything.")}
+<section class="band"><div class="in"><div class="pipe">${ADM.map((s,i) => `<div class="holo float"><div class="n">${i+1}</div><h3>${s[0]}</h3><p style="margin:0">${s[1]}</p></div>`).join("")}</div></div></section>
+<section class="band"><div class="in grid2">
+  <div class="holo"><h3>Documents to bring</h3><ul class="check">${["Latest school mark sheet","Two passport-size photographs","Aadhaar card copy (student)","Parent's contact details"].map(x => `<li>${x}</li>`).join("")}</ul></div>
+  <div class="holo"><h3>Fees and instalments</h3><p class="p">${esc(C.fees)}</p><p class="note">Fee concessions are often available through the admission test.</p><a class="btn" href="#contact">Ask about fees</a></div>
+</div></section>${cta("Seats fill early", "New batches start through the year. Book a demo class now to reserve your preferred batch.")}`,
+
+batches: () => `${head("Batch timings", `Morning, afternoon and evening batches, so students can fit coaching around school. Timings at <span class="p">${esc(C.name)}</span>:`)}
+<section class="band"><div class="in">${C.batches.length ? `<div class="scroll holo"><table>
+<thead><tr><th>Course</th><th>Batch</th><th>Days</th><th>Time</th></tr></thead>
+<tbody>${C.batches.map(b => `<tr><td class="p">${esc(b.course)}</td><td class="p">${esc(b.batch)}</td><td class="p num">${esc(b.days)}</td><td class="p num">${esc(b.time)}</td></tr>`).join("")}</tbody>
+</table></div>` : `<div class="holo"><h3>Morning, afternoon and evening batches</h3><p style="margin:0">Current batch timings are shared at the front desk${C.phone ? ` and on ${P(C.phone)}` : ""}. Ask the AI assistant or book a demo class to find the batch that fits your school timings.</p></div>`}<p class="note" style="margin-top:12px">Batch timings can change at the start of each session. Confirm at the front desk.</p></div></section>${cta()}`,
+
+tests: () => `${head("Test series", "The exam hall should feel familiar long before exam day. That is what our testing system is for.")}
+<section class="band"><div class="in grid2">
+  <div class="day">${[["Daily","Practice sheet","On the day's topics, checked the next morning."],["Weekly","Chapter test","Timed, exam-pattern questions on the week's chapters."],["Monthly","Part test","Several chapters together, to build stamina and recall."],["Pre-exam","Full-length mocks","Complete papers at the real exam time, with ranks."]].map(d => `<div class="t">${d[0]}</div><div class="d"><b>${d[1]}</b><span class="note">${d[2]}</span></div>`).join("")}</div>
+  <div class="holo float"><h3>After every test</h3><ul class="check">${["Topic-wise score report","Mistakes discussed in class","Re-tests on weak chapters","Report shared with parents"].map(x => `<li>${x}</li>`).join("")}</ul></div>
+</div></section>${cta()}`,
+
+faculty: () => `${head("Our faculty", `At <span class="p">${esc(C.name)}</span>, every subject is taught by a specialist in that subject, not by a generalist.`)}
+<section class="band"><div class="in"><div class="grid">${[...new Map(C.courses.flatMap(c => (SYL[c.exam] || SYL.tuition).map(s => [s[0], [s[0], "Taught by a specialist: " + s[1] + "."]]))).values()].slice(0, 6).concat([["Mentors","Track each student's progress and talk to parents regularly."]]).map(f => `<div class="holo float"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p></div>`).join("")}</div>
+<p class="note" style="margin-top:16px">Meet the teachers in person during your free demo class.</p></div></section>${cta()}`,
+
+parents: () => `${head("For parents", "You should never have to guess how your child is doing. Here is how we keep you informed.")}
+<section class="band"><div class="in"><div class="grid">${[["Test reports","A topic-wise report after every test, showing strengths and weak areas."],["Attendance updates","You are informed if your child misses class."],["Parent-teacher meetings","Regular meetings to discuss progress and next steps."],["A safe environment","Supervised campus, fixed timings and a disciplined atmosphere."],["Counselling","Guidance on course choice, exam strategy and stress."],["Easy contact","Reach the front desk by phone or visit during working hours."]].map(f => `<div class="holo float"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p></div>`).join("")}</div></div></section>${cta("Visit with your child", `Come to <span class="p">${esc(C.area)}</span>, sit in on a class and meet the teachers.`)}`,
+
+faq: () => `${head("Questions families ask", "Can't find your answer? Ask the AI assistant at the bottom right. It answers instantly, day or night.")}
+<section class="band"><div class="in grid2"><div>
+${[...FAQ, ["Where is the centre?", null], ["What are the timings?", null], ["What are the fees?", null]].map(q => `<details><summary>${q[0]}</summary><p>${q[1] ?? (q[0].startsWith("Where") ? P(C.address || [C.area, C.city].filter(Boolean).join(", ")) : q[0].startsWith("What are the t") ? P(C.hours || "Please contact the centre for current timings.") : P(C.fees))}</p></details>`).join("")}
+</div><div class="holo float"><h3>Still unsure?</h3><p>The quickest way to decide is a free demo class. You will see the teaching, the classrooms and the students for yourself.</p><a class="btn go" href="#contact">Book a demo class</a></div></div></section>`,
+
+contact: () => `${head("Visit or contact us", `We'd love to meet you at <span class="p">${esc(C.name)}</span>.`)}
+<section class="band"><div class="in grid2">
+  <div class="holo">
+    <h3>Centre address</h3><p class="p">${esc(C.address || [C.area, C.city].filter(Boolean).join(", "))}</p>
+    ${C.hours ? `<h3>Timings</h3><p class="p">${esc(C.hours)}</p>` : ""}
+    ${C.phone ? `<h3>Phone</h3><p class="p">${esc(C.phone)}</p>` : ""}
+    <a class="btn" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+  <form class="holo" id="enq">
+    <h3>Book a free demo class</h3>
+    <div class="f"><label for="en">Student's name</label><input id="en" required></div>
+    <div class="f"><label for="ec">Course</label><select id="ec">${C.courses.map(c => `<option>${esc(c.name)}</option>`).join("")}</select></div>
+    <div class="f"><label for="ep">Parent's phone number</label><input id="ep" inputmode="tel" required></div>
+    <button class="btn go" type="submit">Request demo class</button>
+    <p class="done" id="endone">This is a demo website, so no request was sent. On the live site, this goes straight to the centre's WhatsApp.</p>
+  </form>
+</div></section>`
+};
+
+function coursePage(c) {
+  const syl = SYL[c.exam] || SYL.foundation;
+  return `${head(`<span class="p">${esc(c.name)}</span>`, `For <span class="p">${esc(c.for)}</span> · <span class="p">${esc(c.duration)}</span> · <span class="p">${esc(c.mode)}</span>`)}
+<section class="band"><div class="in grid2">
+  <div><h2>What you will cover</h2><div class="day">${syl.map(s => `<div class="t">${s[0].slice(0,4)}</div><div class="d"><b>${s[0]}</b><span class="note">${s[1]}</span></div>`).join("")}</div></div>
+  <div class="holo float"><h3>Programme highlights</h3><ul class="check">${c.highlights.map(h => `<li class="p">${esc(h)}</li>`).join("")}</ul>
+  <h3>Batches</h3><ul class="check">${C.batches.filter(b => b.course === c.name).map(b => `<li class="p">${esc(b.batch)}: ${esc(b.days)}, ${esc(b.time)}</li>`).join("") || "<li>Ask the front desk for current batches</li>"}</ul></div>
+</div></section>
+<section class="band"><div class="in"><h2>Your week in this programme</h2><div class="pipe">${PLAN.map((s,i) => `<div class="holo"><div class="n">${i+1}</div><h3>${s[0]}</h3><p style="margin:0">${s[1]}</p></div>`).join("")}</div></div></section>${cta()}`;
+}
+
+function projector() {
+  const chips = C.courses.slice(0,4).map((c,i) => {
+    const pos = [["6%","14%"],["58%","6%"],["4%","58%"],["62%","52%"]][i];
+    return `<div class="orb-chip holo float p" style="left:${pos[0]};top:${pos[1]}">${esc(c.name)}</div>`;
+  }).join("");
+  let mer = "";
+  for (let i = 0; i < 6; i++) mer += `<ellipse cx="260" cy="210" ry="120" rx="120" fill="none" stroke="#3ff3ff" stroke-opacity=".55"><animate attributeName="rx" values="${[120,90,40,0,40,90,120].map((v,k)=>[120,90,40,0,40,90,120][(k+i)%7]).join(";")}" dur="9s" repeatCount="indefinite"/></ellipse>`;
+  const lat = [-80,-40,0,40,80].map(y => { const r = Math.sqrt(120*120 - y*y); return `<ellipse cx="260" cy="${210+y}" rx="${r.toFixed(1)}" ry="${(r*0.18).toFixed(1)}" fill="none" stroke="#3ff3ff" stroke-opacity=".35"/>`; }).join("");
+  return `<svg viewBox="0 0 520 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs><linearGradient id="cone" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3ff3ff" stop-opacity=".45"/><stop offset="1" stop-color="#3ff3ff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="core"><stop offset="0" stop-color="#bff9ff"/><stop offset=".4" stop-color="#3ff3ff" stop-opacity=".6"/><stop offset="1" stop-color="#3ff3ff" stop-opacity="0"/></radialGradient></defs>
+  <polygon points="200,455 320,455 420,120 100,120" fill="url(#cone)"/>
+  <circle cx="260" cy="210" r="120" fill="rgba(63,243,255,.05)" stroke="#3ff3ff" stroke-width="2"/>
+  ${lat}${mer}
+  <circle cx="260" cy="210" r="46" fill="url(#core)"/>
+  <ellipse cx="260" cy="210" rx="190" ry="46" fill="none" stroke="#8fdcff" stroke-opacity=".6" stroke-dasharray="4 7"/>
+  <circle r="7" fill="#ff9a3c"><animateMotion dur="7s" repeatCount="indefinite" path="M70,210 a190,46 0 1,0 380,0 a190,46 0 1,0 -380,0"/></circle>
+  <ellipse cx="260" cy="462" rx="118" ry="22" fill="#0b2a44" stroke="#3ff3ff" stroke-opacity=".7"/>
+  <ellipse cx="260" cy="455" rx="70" ry="12" fill="#3ff3ff" fill-opacity=".55"/>
+  <rect x="150" y="462" width="220" height="26" fill="#071a2e"/><ellipse cx="260" cy="488" rx="110" ry="18" fill="#04101f" stroke="#3ff3ff" stroke-opacity=".4"/>
+  </svg>${chips}`;
+}
+
+/* ---- router ---- */
+const main = document.getElementById("main");
+function show() {
+  const h = (location.hash || "#home").slice(1);
+  let html;
+  if (h.startsWith("course-")) {
+    const c = C.courses.find(x => x.id === h.slice(7));
+    html = c ? coursePage(c) : PAGES.courses();
+  } else html = (PAGES[h] || PAGES.home)();
+  main.innerHTML = html;
+  document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + (h.startsWith("course-") ? "courses" : (PAGES[h] ? h : "home"))));
+  document.getElementById("links").classList.remove("open");
+  window.scrollTo(0, 0);
+  const t = document.getElementById("typed");
+  if (t) typeIt(t);
+  const f = document.getElementById("enq");
+  if (f) f.addEventListener("submit", e => { e.preventDefault(); document.getElementById("endone").style.display = "block"; });
+}
+function typeIt(el) {
+  const full = el.dataset.text, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { el.textContent = full; return; }
+  let i = 0; el.textContent = "";
+  const step = () => { el.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(step, 70); };
+  step();
+}
+document.querySelectorAll("[data-k]").forEach(el => el.textContent = C[el.dataset.k] || "");
+if (!C.preview) document.getElementById("tg").remove();
+addEventListener("hashchange", show);
+show();
+
+document.getElementById("menu").addEventListener("click", e => {
+  const l = document.getElementById("links"); l.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", l.classList.contains("open"));
+});
+const tg = document.getElementById("tg");
+if (tg) tg.addEventListener("click", () => {
+  const on = document.body.classList.toggle("showp");
+  tg.setAttribute("aria-pressed", on);
+  tg.textContent = on ? "Hide the personalised 25%" : "Show the personalised 25%";
+});
+
+/* ---- AI assistant (answers from the centre's own data) ---- */
+const bot = document.getElementById("bot"), msgs = document.getElementById("msgs");
+const say = (t, who = "b") => { const d = document.createElement("div"); d.className = "m " + who; d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
+const R = [
+  [/fee|price|cost|kitni|paise|charge/i, () => C.fees],
+  [/batch|timing|time|schedule|kab/i, () => C.batches.length ? "Batches: " + C.batches.map(b => `${b.course} ${b.batch.toLowerCase()} (${b.days}, ${b.time})`).join("; ") + "." : `We run batches at different times of day. ${C.phone ? "Call " + C.phone + " or " : ""}book a free demo class to find the best batch for you.`],
+  [/where|address|location|kaha|map/i, () => `We are at ${C.address || [C.area, C.city].filter(Boolean).join(", ")}.${C.hours ? " Open hours: " + C.hours + "." : ""}`],
+  [/demo|trial|free class/i, () => `Yes! You can attend a free demo class before taking admission. Book it on the Contact page${C.phone ? " or call " + C.phone : ""}.`],
+  [/phone|call|number|contact|whatsapp/i, () => C.phone ? `Call us on ${C.phone}${C.hours ? " (" + C.hours + ")" : ""}, or book a demo class on the Contact page.` : "Book a free demo class on the Contact page and the centre will get back to you."],
+  [/course|program|jee|neet|foundation|class/i, () => "We offer: " + C.courses.map(c => `${c.name} for ${c.for}`).join("; ") + ". Ask me about any of them!"],
+  [/hostel|pg|stay/i, () => (C.features.find(f => /hostel|pg/i.test(f.t)) || {d:"Please ask the front desk about accommodation options nearby."}).d],
+  [/library|study hall/i, () => (C.features.find(f => /library/i.test(f.t)) || {d:"Ask the front desk about self-study facilities."}).d],
+  [/test|mock|exam/i, () => "We run daily practice sheets, weekly chapter tests, monthly part tests and full-length mocks before the exam, with a report after each one."],
+  [/scholar|discount|concession/i, () => "Many students qualify for fee concessions through the admission test. Ask the front desk for the next test date."],
+  [/hi|hello|namaste|hey/i, () => `Namaste! I'm the ${C.short} assistant. Ask me about courses, batches, fees or the free demo class.`]
+];
+const answer = q => { const r = R.find(x => x[0].test(q)); return r ? r[1]() : `I'm not sure about that one. ${C.phone ? "Please call " + C.phone + " or visit" : "Please visit"} us at ${C.area || C.city}. You can also ask me about courses, batches, fees or the demo class.`; };
+const chips = ["Which courses?", "Batch timings", "Fees", "Free demo class", "Where are you?"];
+document.getElementById("chips").innerHTML = chips.map(c => `<button type="button">${c}</button>`).join("");
+document.getElementById("chips").addEventListener("click", e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+function ask(q) { say(q, "u"); setTimeout(() => say(answer(q)), 450); }
+function openBot() { bot.classList.add("open"); if (!msgs.children.length) say(`Namaste! I'm the ${C.short} AI assistant. I can answer questions about courses, batches, fees and the free demo class, any time.`); document.getElementById("boti").focus(); }
+document.getElementById("botbtn").addEventListener("click", () => bot.classList.contains("open") ? bot.classList.remove("open") : openBot());
+document.getElementById("botx").addEventListener("click", () => bot.classList.remove("open"));
+document.getElementById("botf").addEventListener("submit", e => { e.preventDefault(); const i = document.getElementById("boti"); if (i.value.trim()) { ask(i.value.trim()); i.value = ""; } });
+document.addEventListener("click", e => { if (e.target.closest("[data-ask]")) openBot(); });
+
+/* ---- holographic sky: stars, drifting particles and a light grid (light on phones) ---- */
+const cv = document.getElementById("sky"), x = cv.getContext("2d");
+const small = innerWidth < 700, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const stars = Array.from({length: small ? 70 : 150}, () => ({x: rnd(), y: rnd(), r: rnd() * 1.4 + .3, v: rnd() * .0002 + .00005}));
+function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; }
+function frame() {
+  x.clearRect(0, 0, W, H);
+  const g = x.createRadialGradient(W * .7, H * .25, 0, W * .7, H * .25, Math.max(W, H) * .7);
+  g.addColorStop(0, "rgba(20,80,120,.35)"); g.addColorStop(1, "rgba(3,7,18,0)");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const o = x.createRadialGradient(W * .1, H * .95, 0, W * .1, H * .95, Math.max(W, H) * .45);
+  o.addColorStop(0, "rgba(255,140,50,.14)"); o.addColorStop(1, "rgba(3,7,18,0)");
+  x.fillStyle = o; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#bdf6ff";
+  for (const s of stars) { if (!reduce) s.y = (s.y + s.v) % 1; x.globalAlpha = .35 + s.r * .3; x.beginPath(); x.arc(s.x * W, s.y * H, s.r, 0, 6.283); x.fill(); }
+  x.globalAlpha = .18; x.strokeStyle = "#3ff3ff"; x.lineWidth = 1;
+  const hz = H * .78, t = reduce ? 0 : (performance.now() / 4000) % 1;
+  for (let i = -12; i <= 12; i++) { x.beginPath(); x.moveTo(W / 2 + i * W * .02, hz); x.lineTo(W / 2 + i * W * .16, H); x.stroke(); }
+  for (let k = 0; k < 8; k++) { const p = ((k + t) / 8) ** 2; const y = hz + (H - hz) * p; x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
+  x.globalAlpha = 1;
+  if (!reduce && !document.hidden) setTimeout(() => requestAnimationFrame(frame), small ? 50 : 33);
+}
+size(); frame();
+addEventListener("resize", size);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduce) frame(); });
+
+/* "Make this my website" bar -> opens WhatsApp chat with a pre-typed message */
+if (C.claim && C.claim.wa) {
+  document.body.classList.add("has-claim");
+  const msg = `Hi Vihaan! I saw the demo website you made for ${C.name}${C.area ? ", " + C.area : ""} (${location.href.split("#")[0]}). I'm interested in making it ours for ${C.claim.price}. Please share the details.`;
+  const bar = document.createElement("div");
+  bar.className = "claim";
+  bar.innerHTML = `<div class="ct"><b>Make it yours</b><span>only ${esc(C.claim.price)}</span></div>
+  <a href="https://wa.me/${encodeURIComponent(C.claim.wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span class="lg">Chat on&nbsp;</span>WhatsApp</a>`;
+  document.body.appendChild(bar);
+}
+}
+</script>
+</body>
+</html>
